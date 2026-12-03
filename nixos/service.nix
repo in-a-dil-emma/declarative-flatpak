@@ -8,14 +8,14 @@ let
     mkIfElse
     ;
   inherit (lib)
-    recursiveUpdate
+    mkMerge
     mkIf
     ;
   cfg = config.services.flatpak;
   applyServiceConfig =
     prev:
-    mkIf cfg.enable (
-      recursiveUpdate rec {
+    mkMerge [
+      rec {
         unitConfig = {
           ConditionPathIsReadWrite = [ cfg.internal.targetDir ];
           RequiresMountsFor = [ cfg.internal.targetDir ];
@@ -41,13 +41,14 @@ let
         after = [
           "network-online.target"
         ];
-      } prev
-    );
+      }
+      prev
+    ];
 in
 
 {
-  config.systemd = {
-    tmpfiles.rules = mkIf cfg.enable [
+  config.systemd = mkIf cfg.enable {
+    tmpfiles.rules = [
       "d ${cfg.internal.targetDir}"
     ];
     services."manage-flatpaks-activation" = applyServiceConfig {
@@ -69,7 +70,7 @@ in
         "graphical.target"
       ];
     };
-    timers."manage-flatpaks-auto" = mkIf cfg.enable {
+    timers."manage-flatpaks-auto" = {
       timerConfig = {
         OnCalendar = cfg.onCalendar;
         Persistent = true;
