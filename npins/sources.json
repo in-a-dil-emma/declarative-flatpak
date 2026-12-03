@@ -7,17 +7,17 @@
         "owner": "nix-community",
         "repo": "home-manager"
       },
-      "branch": "release-26.05",
+      "branch": "release-26.11",
       "submodules": false,
-      "revision": "db7d5e2332710f5abb088f6b5de927d7f9511b35",
-      "url": "https://github.com/nix-community/home-manager/archive/db7d5e2332710f5abb088f6b5de927d7f9511b35.tar.gz",
-      "hash": "sha256-f+kOxEmOUnQazVAmGg0i8hzwgd1kX/geY+k/Dpheye8="
+      "revision": "475da2fb56cd614867ca5609822d0423463df245",
+      "url": "https://github.com/nix-community/home-manager/archive/475da2fb56cd614867ca5609822d0423463df245.tar.gz",
+      "hash": "sha256-GMsuhRbsixRg99kZt8tELXirgzTHQw5YYjYPiJDjjvE="
     },
     "nixpkgs": {
       "type": "Channel",
-      "name": "nixos-26.05",
-      "url": "https://releases.nixos.org/nixos/26.05/nixos-26.05.11216.0d9e9b832d03/nixexprs.tar.xz",
-      "hash": "sha256-XvTu5S/TUsH4Jn9WRXSJfSxD7kHN4OzM/y+sKEzN8rU="
+      "name": "nixos-26.11",
+      "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.838.ddb397fda8b2/nixexprs.tar.xz",
+      "hash": "sha256-KeofS8xUvYMTxGo4ueBKQJrxXKbece2h7bXmiAOL+Dw="
     },
     "treefmt-nix": {
       "type": "Git",
@@ -28,9 +28,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "27b3b12a8e6375f28ebe122f07d230ca5459bbfa",
-      "url": "https://github.com/numtide/treefmt-nix/archive/27b3b12a8e6375f28ebe122f07d230ca5459bbfa.tar.gz",
-      "hash": "sha256-WSFCsDSE5ffgD2MqzkM2CYjeFiKhRF/dJUN8uedb6YE="
+      "revision": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
+      "url": "https://github.com/numtide/treefmt-nix/archive/6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf.tar.gz",
+      "hash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0="
     }
   },
   "version": 7
