@@ -1,16 +1,20 @@
 { config, lib, ... }:
 
 let
+  xlib = import ../lib/modules.nix { inherit lib; };
+  inherit (xlib)
+    mkIfElse
+    mkElse
+    ;
   inherit (lib)
-    recursiveUpdate
     mkMerge
     mkIf
     ;
   cfg = config.services.flatpak;
   applyServiceConfig =
-    prev:
-    mkIf cfg.enable (
-      recursiveUpdate {
+    other:
+    mkMerge [
+      {
         Unit = rec {
           Wants = [
             # if you have such target in your config
@@ -41,30 +45,31 @@ let
           NoExecPaths = [ "/" ];
           PrivateTmp = true;
         };
-      } prev
-    );
+      }
+      other
+    ];
 in
 
 {
-  config.systemd.user = {
-    tmpfiles.rules = mkIf cfg.enable [
+  config.systemd.user = mkIf cfg.enable {
+    tmpfiles.rules = [
       "d ${cfg.internal.targetDir}"
     ];
     services."manage-flatpaks-activation" = applyServiceConfig {
       Service.ExecStart = config.services.flatpak.internal.mainScript.activation;
-      Install.WantedBy = mkMerge [
-        (mkIf (!cfg.runWithoutGui) [ "graphical-session.target" ])
-        (mkIf cfg.runWithoutGui [ "default.target" ])
-      ];
+      # Note: systemd automatically orders units BEFORE their WantedBy=
+      # Override this here...
+      Unit.After = mkIfElse cfg.runWithoutGui [ "default.target" ] [ "graphical-session.target" ];
+      Install.WantedBy = mkIfElse cfg.runWithoutGui [ "default.target" ] [ "graphical-session.target" ];
     };
     services."manage-flatpaks-auto" = applyServiceConfig {
       Service.ExecStart = config.services.flatpak.internal.mainScript.auto;
       Unit.After = [ "manage-flatpaks-activation.service" ];
-      Unit.Requisite = mkIf (!cfg.runWithoutGui) [
+      Unit.Requisite = mkElse cfg.runWithoutGui [
         "graphical-session.target"
       ];
     };
-    timers."manage-flatpaks-auto" = mkIf cfg.enable {
+    timers."manage-flatpaks-auto" = {
       Timer = {
         OnCalendar = cfg.onCalendar;
         Persistent = true;
