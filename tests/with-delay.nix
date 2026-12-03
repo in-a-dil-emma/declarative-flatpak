@@ -16,7 +16,7 @@
   };
 
   nodes = {
-    no-graphical-yes-delay = {};
+    no-graphical-yes-delay = { };
     yes-graphical-yes-delay = {
       systemd.targets."graphical".enable = true;
       services.flatpak.runWithoutGui = false;
