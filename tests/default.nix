@@ -5,7 +5,7 @@ let
   inherit (pkgs.testers) runNixOSTest;
 in
 linkFarm "declarative-flatpak-tests" {
-  standard = runNixOSTest ./standard.nix;
   graphical = runNixOSTest ./graphical.nix;
+  standard = runNixOSTest ./standard.nix;
   exotic = runNixOSTest ./exotic.nix;
 }

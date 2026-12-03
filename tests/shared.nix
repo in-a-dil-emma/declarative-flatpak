@@ -18,8 +18,13 @@
       # Make service failure stop the test immediately
       unitConfig.FailureAction = "poweroff-force";
       onSuccess = [ "complete.target" ];
+      requires = [ "begin.target" ];
+      after = [ "begin.target" ];
     };
-    targets."complete".enable = true;
+    targets = {
+      "complete".enable = true;
+      "begin".enable = true;
+    };
   };
 
   services.flatpak = {

@@ -23,13 +23,13 @@
 
   testScript = ''
     double.succeed("stat /target/db/db")
-    double.wait_for_unit("multi-user.target")
+    double.wait_for_unit("begin.target")
     double.wait_until_succeeds("systemctl is-active -q complete.target", timeout=120)
     double.succeed("stat /target/db/db")
     double.fail("stat /target/db/db/db")
 
     clone.succeed("stat /target/db")
-    clone.wait_for_unit("multi-user.target")
+    clone.wait_for_unit("begin.target")
     clone.wait_until_succeeds("systemctl is-active -q complete.target", timeout=120)
     clone.fail("stat /target/db/db")
     clone.succeed("stat /target/db/checkforme")
